@@ -41,7 +41,10 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 
 # download SideStore
 cd tmp
-wget https://github.com/LiveContainer/SideStore/releases/download/nightly/SideStore.ipa
+# Prefer deeperinsea nolog SideStore build; fall back to upstream nightly.
+if ! wget -O SideStore.ipa "https://github.com/deeperinsea/SideStore/releases/download/nightly/SideStore.ipa"; then
+  wget -O SideStore.ipa "https://github.com/LiveContainer/SideStore/releases/download/nightly/SideStore.ipa"
+fi
 unzip SideStore.ipa
 cd ..
 

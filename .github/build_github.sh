@@ -1,3 +1,4 @@
+# nolog trigger
 # copy lc
 wget https://github.com/LiveContainer/dylibify/releases/download/1.0/dylibify
 chmod +x dylibify
